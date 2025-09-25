@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Conceitos e Avaliações em Gerontologia</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+        .quiz-container {
+            max-width: 800px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #00838f;
+            margin-bottom: 30px;
+        }
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .question-block:last-of-type {
+            border-bottom: none;
+        }
+        .question-text {
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        .options-container label {
+            display: block;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .options-container label:hover {
+            background-color: #f0f8ff;
+        }
+        .options-container input[type="radio"] {
+            margin-right: 10px;
+        }
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.2em;
+            ngrokngrokfont-weight: bold;
+            color: #fff;
+            background-color: #00838f;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: background-color 0.2s;
+        }
+        .submit-btn:hover {
+            background-color: #006064;
+        }
+        #results {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+        }
+        /* Estilos para feedback de respostas */
+        .correct {
+            background-color: #e8f5e9 !important;
+            border-color: #4caf50 !important;
+        }
+        .incorrect {
+            background-color: #ffebee !important;
+            border-color: #f44336 !important;
+        }
+        .correct-answer-highlight {
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <h1>Quiz: Conceitos e Avaliações em Gerontologia</h1>
+        <form id="quizForm">
+            <div class="question-block" id="q0_block">
+                <div class="question-text">1. De acordo com a definição apresentada, "Capacidade Funcional" é:</div>
+                <div class="options-container">
+                    <label id="q0_opta"><input type="radio" name="question0" value="a"> A) A capacidade de tomar decisões sobre a própria vida, expressando vontades e preferências.</label>
+                    <label id="q0_optb"><input type="radio" name="question0" value="b"> B) A habilidade para realizar, de forma independente, as atividades que permitem cuidar de si e do seu ambiente.</label>
+                    <label id="q0_optc"><input type="radio" name="question0" value="c"> C) O estado de bem-estar que permite ao idoso se adaptar às mudanças inerentes ao envelhecimento.</label>
+                    <label id="q0_optd"><input type="radio" name="question0" value="d"> D) A reserva fisiológica do indivíduo para resistir e se recuperar de agravos de saúde.</label>
+                </div>
+            </div>
+            <div class="question-block" id="q1_block">
+                <div class="question-text">2. A "Cinesiofobia" é melhor descrita como:</div>
+                <div class="options-container">
+                    <label id="q1_opta"><input type="radio" name="question1" value="a"> A) A recusa em realizar movimentos devido a uma limitação articular real e incapacitante.</label>
+                    <label id="q1_optb"><input type="radio" name="question1" value="b"> B) O medo excessivo de se movimentar por receio de causar ou agravar uma lesão ou dor.</label>
+                    <label id="q1_optc"><input type="radio" name="question1" value="c"> C) Um sintoma depressivo que resulta na diminuição da iniciativa para o movimento.</label>
+                    <label id="q1_optd"><input type="radio" name="question1" value="d"> D) A percepção negativa sobre a própria imagem corporal, que leva à inatividade.</label>
+                </div>
+            </div>
+            <div class="question-block" id="q2_block">
+                <div class="question-text">3. O conceito de "Envelhecimento Ativo" da OMS propõe:</div>
+                <div class="options-container">
+                    <label id="q2_opta"><input type="radio" name="question2" value="a"> A) Um programa focado exclusivamente na prevenção de doenças crônicas para manter a capacidade física.</label>
+                    <label id="q2_optb"><input type="radio" name="question2" value="b"> B) O processo de otimização das oportunidades de saúde, participação e segurança para melhorar a qualidade de vida.</label>
+                    <label id="q2_optc"><input type="radio" name="question2" value="c"> C) A garantia de segurança financeira e jurídica para que o idoso possa viver sem preocupações.</label>
+                    <label id="q2_optd"><input type="radio" name="question2" value="d"> D) O incentivo à participação do idoso em atividades sociais, sendo este o pilar principal, independentemente da saúde.</label>
+                </div>
+            </div>
+             <div class="question-block" id="q3_block"><div class="question-text">4. O "Envelhecimento Saudável" é conceituado como o processo de:</div><div class="options-container"><label id="q3_opta"><input type="radio" name="question3" value="a"> A) Fomentar e manter a capacidade funcional que possibilita o bem-estar na velhice.</label><label id="q3_optb"><input type="radio" name="question3" value="b"> B) Eliminar todas as doenças crônicas e comorbidades associadas à idade.</label><label id="q3_optc"><input type="radio" name="question3" value="c"> C) Manter os mesmos níveis de performance física e cognitiva da juventude.</label><label id="q3_optd"><input type="radio" name="question3" value="d"> D) Adaptar o ambiente para compensar a perda inevitável de autonomia e independência.</label></div></div>
+             <div class="question-block" id="q4_block"><div class="question-text">5. Analisando os termos "Envelhecimento", "Velhice" e "Pessoa Idosa", qual afirmativa está correta?</div><div class="options-container"><label id="q4_opta"><input type="radio" name="question4" value="a"> A) Envelhecimento e Velhice são processos biológicos sinônimos, enquanto Pessoa Idosa é um status social.</label><label id="q4_optb"><input type="radio" name="question4" value="b"> B) Velhice é a etapa final do Envelhecimento, que é um processo contínuo; Pessoa Idosa é a designação para quem está nessa etapa.</label><label id="q4_optc"><input type="radio" name="question4" value="c"> C) Pessoa Idosa refere-se a quem tem mais de 65 anos, Velhice a quem tem mais de 80, e Envelhecimento é o processo que ocorre entre essas idades.</label><label id="q4_optd"><input type="radio" name="question4" value="d"> D) Envelhecimento é um processo puramente psicossocial, enquanto a Velhice é marcada por alterações biológicas.</label></div></div>
+             <div class="question-block" id="q5_block"><div class="question-text">6. O "Etarismo" manifesta-se em atitudes que:</div><div class="options-container"><label id="q5_opta"><input type="radio" name="question5" value="a"> A) Protegem os idosos, limitando suas atividades para evitar riscos.</label><label id="q5_optb"><input type="radio" name="question5" value="b"> B) Atribuem características e capacidades a uma pessoa baseando-se unicamente em sua idade cronológica.</label><label id="q5_optc"><input type="radio" name="question5" value="c"> C) Promovem políticas públicas específicas para a população idosa.</label><label id="q5_optd"><input type="radio" name="question5" value="d"> D) Classificam os idosos em diferentes categorias de acordo com sua capacidade funcional.</label></div></div>
+             <div class="question-block" id="q6_block"><div class="question-text">7. A principal diferença de escopo entre "Gerontologia" e "Geriatria" é que:</div><div class="options-container"><label id="q6_opta"><input type="radio" name="question6" value="a"> A) A Gerontologia é uma subespecialidade da Geriatria focada no envelhecimento saudável.</label><label id="q6_optb"><input type="radio" name="question6" value="b"> B) A Geriatria trata das doenças, enquanto a Gerontologia foca exclusivamente nos aspectos sociais e psicológicos do envelhecimento.</label><label id="q6_optc"><input type="radio" name="question6" value="c"> C) A Gerontologia é um campo multidisciplinar que estuda o envelhecimento, enquanto a Geriatria é a especialidade médica dedicada à saúde do idoso.</label><label id="q6_optd"><input type="radio" name="question6" value="d"> D) A Geriatria é preventiva e a Gerontologia é curativa e reabilitadora.</label></div></div>
+             <div class="question-block" id="q7_block"><div class="question-text">8. Qual situação melhor exemplifica o conceito de "Polifarmácia"?</div><div class="options-container"><label id="q7_opta"><input type="radio" name="question7" value="a"> A) Um paciente que utiliza múltiplos medicamentos para tratar uma única condição complexa.</label><label id="q7_optb"><input type="radio" name="question7" value="b"> B) O uso de cinco ou mais medicamentos de forma crônica, independentemente das condições tratadas.</label><label id="q7_optc"><input type="radio" name="question7" value="c"> C) A automedicação com dois ou mais suplementos vitamínicos.</label><label id="q7_optd"><input type="radio" name="question7" value="d"> D) A troca frequente de medicamentos devido a efeitos adversos.</label></div></div>
+             <div class="question-block" id="q8_block"><div class="question-text">9. A "Sarcopenia" se caracteriza por uma perda de massa e força muscular que é:</div><div class="options-container"><label id="q8_opta"><input type="radio" name="question8" value="a"> A) Aguda e reversível, geralmente causada por um curto período de imobilização.</label><label id="q8_optb"><input type="radio" name="question8" value="b"> B) Focada apenas nos membros inferiores, afetando primariamente a marcha.</label><label id="q8_optc"><input type="radio" name="question8" value="c"> C) Progressiva e generalizada, associada ao envelhecimento, mas que pode ser prevenida ou atenuada.</label><label id="q8_optd"><input type="radio" name="question8" value="d"> D) Um resultado exclusivo da desnutrição no idoso.</label></div></div>
+             <div class="question-block" id="q9_block"><div class="question-text">10. Um idoso que decide como e quando gastar seu próprio dinheiro, mesmo que precise de ajuda física para ir ao banco, demonstra:</div><div class="options-container"><label id="q9_opta"><input type="radio" name="question9" value="a"> A) Independência, mas não autonomia.</label><label id="q9_optb"><input type="radio" name="question9" value="b"> B) Autonomia, mas não independência funcional para essa tarefa específica.</label><label id="q9_optc"><input type="radio" name="question9" value="c"> C) Capacidade funcional completa.</label><label id="q9_optd"><input type="radio" name="question9" value="d"> D) Dependência total.</label></div></div>
+             <div class="question-block" id="q10_block"><div class="question-text">11. A "Independência Funcional" é mais bem avaliada pela observação da capacidade de:</div><div class="options-container"><label id="q10_opta"><input type="radio" name="question10" value="a"> A) Expressar claramente suas vontades e tomar decisões coerentes.</label><label id="q10_optb"><input type="radio" name="question10" value="b"> B) Gerenciar as próprias finanças e administrar os medicamentos corretamente.</label><label id="q10_optc"><input type="radio" name="question10" value="c"> C) Executar uma tarefa motora, como tomar banho, sem necessitar de auxílio de outra pessoa.</label><label id="q10_optd"><input type="radio" name="question10" value="d"> D) Viver sozinho sem qualquer suporte social ou familiar.</label></div></div>
+             <div class="question-block" id="q11_block"><div class="question-text">12. Dentre as opções, qual é considerada uma Atividade de Vida Diária (AVD) Básica?</div><div class="options-container"><label id="q11_opta"><input type="radio" name="question11" value="a"> A) Manusear as finanças.</label><label id="q11_optb"><input type="radio" name="question11" value="b"> B) Usar o transporte público.</label><label id="q11_optc"><input type="radio" name="question11" value="c"> C) Fazer compras no supermercado.</label><label id="q11_optd"><input type="radio" name="question11" value="d"> D) Realizar a higiene pessoal (banho).</label></div></div>
+             <div class="question-block" id="q12_block"><div class="question-text">13. Qual das seguintes atividades representa uma Atividade de Vida Diária (AVD) Instrumental?</div><div class="options-container"><label id="q12_opta"><input type="radio" name="question12" value="a"> A) Continência urinária e fecal.</label><label id="q12_optb"><input type="radio" name="question12" value="b"> B) Transferir-se da cama para a cadeira.</label><label id="q12_optc"><input type="radio" name="question12" value="c"> C) Preparar as próprias refeições.</label><label id="q12_optd"><input type="radio" name="question12" value="d"> D) Alimentar-se (levar a comida à boca).</label></div></div>
+             <div class="question-block" id="q13_block"><div class="question-text">14. A alteração postural que envolve a diminuição da curvatura da região inferior das costas, tornando-a mais reta, é a:</div><div class="options-container"><label id="q13_opta"><input type="radio" name="question13" value="a"> A) Pelve em retroversão.</label><label id="q13_optb"><input type="radio" name="question13" value="b"> B) Cabeça projetada para frente.</label><label id="q13_optc"><input type="radio" name="question13" value="c"> C) Retificação da lordose lombar.</label><label id="q13_optd"><input type="radio" name="question13" value="d"> D) Aumento da cifose torácica.</label></div></div>
+             <div class="question-block" id="q14_block"><div class="question-text">15. Conforme o texto, um fator de risco intrínseco para "Quedas em Idosos" é:</div><div class="options-container"><label id="q14_opta"><input type="radio" name="question14" value="a"> A) Uso de calçados inadequados.</label><label id="q14_optb"><input type="radio" name="question14" value="b"> B) Iluminação deficiente no ambiente.</label><label id="q14_optc"><input type="radio" name="question14" value="c"> C) Déficits cognitivos, como os observados na demência.</label><label id="q14_optd"><input type="radio" name="question14" value="d"> D) Presença de escadas sem corrimão.</label></div></div>
+             <div class="question-block" id="q15_block"><div class="question-text">16. O "TUG Test" (Timed Up and Go) tem como objetivo principal:</div><div class="options-container"><label id="q15_opta"><input type="radio" name="question15" value="a"> A) Avaliar o equilíbrio estático e a integridade do sistema proprioceptivo com e sem o auxílio visual.</label><label id="q15_optb"><input type="radio" name="question15" value="b"> B) Avaliar a mobilidade funcional e o equilíbrio dinâmico através de uma tarefa complexa e cronometrada.</label><label id="q15_optc"><input type="radio" name="question15" value="c"> C) Avaliar a força e a resistência dos membros inferiores através de repetições de um movimento.</label><label id="q15_optd"><input type="radio" name="question15" value="d"> D) Avaliar o equilíbrio postural reativo após um desequilíbrio súbito e inesperado.</label></div></div>
+             <div class="question-block" id="q16_block"><div class="question-text">17. O procedimento do "TUG Test" exige que o avaliador cronometre o tempo que o paciente leva para:</div><div class="options-container"><label id="q16_opta"><input type="radio" name="question16" value="a"> A) Caminhar 3 metros, girar, retornar e sentar-se novamente.</label><label id="q16_optb"><input type="radio" name="question16" value="b"> B) Levantar-se 5 vezes da cadeira sem o auxílio dos braços.</label><label id="q16_optc"><input type="radio" name="question16" value="c"> C) Manter-se em pé com os pés juntos e olhos fechados por 30 segundos.</label><label id="q16_optd"><input type="radio" name="question16" value="d"> D) Alcançar o máximo possível à frente sem mover os pés.</label></div></div>
+             <div class="question-block" id="q17_block"><div class="question-text">18. A "Escala de Berg" diferencia-se de outros testes de equilíbrio por:</div><div class="options-container"><label id="q17_opta"><input type="radio" name="question17" value="a"> A) Ser um teste rápido de rastreio, com duração inferior a 1 minuto.</label><label id="q17_optb"><input type="radio" name="question17" value="b"> B) Avaliar exclusivamente o equilíbrio durante a marcha em diferentes velocidades.</label><label id="q17_optc"><input type="radio" name="question17" value="c"> C) Ser composta por 14 itens que avaliam o equilíbrio em tarefas estáticas e dinâmicas variadas.</label><label id="q17_optd"><input type="radio" name="question17" value="d"> D) Utilizar um equipamento específico para medir o centro de gravidade do paciente.</label></div></div>
+             <div class="question-block" id="q18_block"><div class="question-text">19. Na "Escala de Berg", uma pontuação total de 50 (de um máximo de 56) sugere:</div><div class="options-container"><label id="q18_opta"><input type="radio" name="question18" value="a"> A) Um risco muito alto de quedas, indicando necessidade de intervenção imediata.</label><label id="q18_optb"><input type="radio" name="question18" value="b"> B) Um bom equilíbrio, com baixo risco de quedas.</label><label id="q18_optc"><input type="radio" name="question18" value="c"> C) Um desempenho dentro da média, mas com risco moderado de quedas.</label><label id="q18_optd"><input type="radio" name="question18" value="d"> D) A necessidade de aplicar outros testes, pois essa pontuação é inconclusiva.</label></div></div>
+             <div class="question-block" id="q19_block"><div class="question-text">20. O "TAF - Teste de Alcance Funcional" é um teste específico para quantificar:</div><div class="options-container"><label id="q19_opta"><input type="radio" name="question19" value="a"> A) A velocidade da marcha e a cadência dos passos.</label><label id="q19_optb"><input type="radio" name="question19" value="b"> B) Os limites de estabilidade do indivíduo ao deslocar o centro de gravidade.</label><label id="q19_optc"><input type="radio" name="question19" value="c"> C) A força explosiva dos membros inferiores.</label><label id="q19_optd"><input type="radio" name="question19" value="d"> D) A capacidade de reação a um estímulo visual.</label></div></div>
+             <div class="question-block" id="q20_block"><div class="question-text">21. O "Teste de Romberg" é considerado positivo (indicativo de déficit) quando o paciente:</div><div class="options-container"><label id="q20_opta"><input type="radio" name="question20" value="a"> A) Consegue manter a posição com os olhos abertos, mas oscila significativamente ou cai ao fechar os olhos.</label><label id="q20_optb"><input type="radio" name="question20" value="b"> B) Não consegue se manter na posição nem mesmo com os olhos abertos.</label><label id="q20_optc"><input type="radio" name="question20" value="c"> C) Leva mais de 30 segundos para estabilizar a postura após fechar os olhos.</label><label id="q20_optd"><input type="radio" name="question20" value="d"> D) Relata tontura, mas consegue manter a posição com os olhos fechados.</label></div></div>
+             <div class="question-block" id="q21_block"><div class="question-text">22. Qual é a principal informação clínica obtida através do "Teste de Romberg"?</div><div class="options-container"><label id="q21_opta"><input type="radio" name="question21" value="a"> A) A capacidade do sistema visual de manter o equilíbrio.</label><label id="q21_optb"><input type="radio" name="question21" value="b"> B) A dependência do sistema visual para a manutenção da postura e um possível déficit no sistema proprioceptivo/vestibular.</label><label id="q21_optc"><input type="radio" name="question21" value="c"> C) A presença de cinesiofobia.</label><label id="q21_optd"><input type="radio" name="question21" value="d"> D) A força dos músculos posturais da coluna e do abdômen.</label></div></div>
+             <div class="question-block" id="q22_block"><div class="question-text">23. O teste "Sentar e Levantar" avalia a força funcional dos membros inferiores, que é crucial para qual atividade diária?</div><div class="options-container"><label id="q22_opta"><input type="radio" name="question22" value="a"> A) Pentear os cabelos.</label><label id="q22_optb"><input type="radio" name="question22" value="b"> B) Usar o telefone.</label><label id="q22_optc"><input type="radio" name="question22" value="c"> C) Levantar-se de uma cadeira ou do vaso sanitário sem ajuda.</label><label id="q22_optd"><input type="radio" name="question22" value="d"> D) Abotoar uma camisa.</label></div></div>
+             <div class="question-block" id="q23_block"><div class="question-text">24. No teste "Sentar e Levantar" de 30 segundos, o que é registrado como resultado final?</div><div class="options-container"><label id="q23_opta"><input type="radio" name="question23" value="a"> A) O tempo que o paciente leva para completar 10 repetições.</label><label id="q23_optb"><input type="radio" name="question23" value="b"> B) A percepção de esforço do paciente ao final do teste.</label><label id="q23_optc"><input type="radio" name="question23" value="c"> C) O número total de repetições completas realizadas em 30 segundos.</label><label id="q23_optd"><input type="radio" name="question23" value="d"> D) A velocidade da primeira e da última repetição.</label></div></div>
+             <div class="question-block" id="q24_block"><div class="question-text">25. A "Dinamometria" de preensão manual é um importante indicador de fragilidade porque:</div><div class="options-container"><label id="q24_opta"><input type="radio" name="question24" value="a"> A) A força da mão está diretamente correlacionada com a capacidade cognitiva.</label><label id="q24_optb"><input type="radio" name="question24" value="b"> B) Reflete a força muscular global e se correlaciona com desfechos adversos de saúde.</label><label id="q24_optc"><input type="radio" name="question24" value="c"> C) Pessoas com mãos fracas geralmente têm medo de cair.</label><label id="q24_optd"><input type="radio" name="question24" value="d"> D) É o único músculo do corpo que não é afetado pela sarcopenia.</label></div></div>
+             <div class="question-block" id="q25_block"><div class="question-text">26. O "Mini Exame do Estado Mental" (Mini Mental) inclui a avaliação de qual dos seguintes domínios cognitivos?</div><div class="options-container"><label id="q25_opta"><input type="radio" name="question25" value="a"> A) Raciocínio abstrato e planejamento complexo.</label><label id="q25_optb"><input type="radio" name="question25" value="b"> B) Orientação temporal e espacial, registro e evocação de palavras.</label><label id="q25_optc"><input type="radio" name="question25" value="c"> C) Reconhecimento de emoções e habilidades sociais.</label><label id="q25_optd"><input type="radio" name="question25" value="d"> D) Memória processual e habilidades motoras aprendidas.</label></div></div>
+             <div class="question-block" id="q26_block"><div class="question-text">27. Uma pontuação baixa no "Mini Mental" em um paciente com alta escolaridade é:</div><div class="options-container"><label id="q26_opta"><input type="radio" name="question26" value="a"> A) Esperada e não indica necessariamente um problema.</label><label id="q26_optb"><input type="radio" name="question26" value="b"> B) Menos preocupante do que a mesma pontuação em um paciente com baixa escolaridade.</label><label id="q26_optc"><input type="radio" name="question26" value="c"> C) Mais indicativa de um possível déficit cognitivo do que a mesma pontuação em um paciente analfabeto.</label><label id="q26_optd"><input type="radio" name="question26" value="d"> D) Um indicador primário de depressão, não de déficit cognitivo.</label></div></div>
+             <div class="question-block" id="q27_block"><div class="question-text">28. O "Teste do Desenho do Relógio" (CDT) é particularmente sensível para detectar déficits em:</div><div class="options-container"><label id="q27_opta"><input type="radio" name="question27" value="a"> A) Linguagem e compreensão verbal.</label><label id="q27_optb"><input type="radio" name="question27" value="b"> B) Funções executivas e habilidades visuoespaciais.</label><label id="q27_optc"><input type="radio" name="question27" value="c"> C) Memória de longo prazo para eventos autobiográficos.</label><label id="q27_optd"><input type="radio" name="question27" value="d"> D) Atenção auditiva e foco.</label></div></div>
+             <div class="question-block" id="q28_block"><div class="question-text">29. Um erro comum no "Teste do Desenho do Relógio" que sugere déficit na função executiva é:</div><div class="options-container"><label id="q28_opta"><input type="radio" name="question28" value="a"> A) Desenhar os números fora do círculo.</label><label id="q28_optb"><input type="radio" name="question28" value="b"> B) A perseveração, como desenhar mais de 12 números.</label><label id="q28_optc"><input type="radio" name="question28" value="c"> C) A dificuldade de segurar o lápis.</label><label id="q28_optd"><input type="radio" name="question28" value="d"> D) Desenhar um relógio muito pequeno.</label></div></div>
+             <div class="question-block" id="q29_block"><div class="question-text">30. O "Nudge Test" (Teste do Empurrão) é realizado para observar a(o):</div><div class="options-container"><label id="q29_opta"><input type="radio" name="question29" value="a"> A) Estratégia de recuperação do equilíbrio do paciente após uma perturbação.</label><label id="q29_optb"><input type="radio" name="question29" value="b"> B) Força do tronco do paciente para resistir ao empurrão.</label><label id="q29_optc"><input type="radio" name="question29" value="c"> C) Medo do paciente de ser tocado inesperadamente.</label><label id="q29_optd"><input type="radio" name="question29" value="d"> D) Velocidade de marcha inicial do paciente.</label></div></div>
+             <div class="question-block" id="q30_block"><div class="question-text">31. Para a realização do teste "Sentar e Levantar", a instrução de cruzar os braços sobre o peito é crucial para:</div><div class="options-container"><label id="q30_opta"><input type="radio" name="question30" value="a"> A) Padronizar o teste e evitar que o paciente use os braços para impulsionar o movimento.</label><label id="q30_optb"><input type="radio" name="question30" value="b"> B) Aquecer os músculos dos ombros antes do teste.</label><label id="q30_optc"><input type="radio" name="question30" value="c"> C) Avaliar o equilíbrio do tronco durante o movimento.</label><label id="q30_optd"><input type="radio" name="question30" value="d"> D) Facilitar o movimento para pacientes com fraqueza nos braços.</label></div></div>
+             <div class="question-block" id="q31_block"><div class="question-text">32. No "Teste de Romberg Sensibilizado", o nível de dificuldade é aumentado ao solicitar que o paciente:</div><div class="options-container"><label id="q31_opta"><input type="radio" name="question31" value="a"> A) Fique na mesma posição por mais de 60 segundos.</label><label id="q31_optb"><input type="radio" name="question31" value="b"> B) Coloque um pé exatamente na frente do outro (posição tandem).</label><label id="q31_optc"><input type="radio" name="question31" value="c"> C) Segure pesos em ambas as mãos.</label><label id="q31_optd"><input type="radio" name="question31" value="d"> D) Realize o teste em uma superfície macia, como um colchonete.</label></div></div>
+             <div class="question-block" id="q32_block"><div class="question-text">33. No "Mini Mental", a tarefa de subtrair 7 de 100 sucessivamente avalia principalmente:</div><div class="options-container"><label id="q32_opta"><input type="radio" name="question32" value="a"> A) Cálculo e atenção/concentração.</label><label id="q32_optb"><input type="radio" name="question32" value="b"> B) Memória de trabalho e linguagem.</label><label id="q32_optc"><input type="radio" name="question32" value="c"> C) Praxia e orientação espacial.</label><label id="q32_optd"><input type="radio" name="question32" value="d"> D) Raciocínio lógico e planejamento.</label></div></div>
+             <div class="question-block" id="q33_block"><div class="question-text">34. Um tempo de execução do "TUG Test" superior a 12 segundos em idosos comunitários geralmente indica:</div><div class="options-container"><label id="q33_opta"><input type="radio" name="question33" value="a"> A) Um excelente nível de mobilidade.</label><label id="q33_optb"><input type="radio" name="question33" value="b"> B) Um desempenho dentro da normalidade para a idade.</label><label id="q33_optc"><input type="radio" name="question33" value="c"> C) Um risco aumentado de quedas.</label><label id="q33_optd"><input type="radio" name="question33" value="d"> D) A necessidade de realizar o teste novamente para confirmação.</label></div></div>
+             <div class="question-block" id="q34_block"><div class="question-text">35. Qual tarefa da "Escala de Berg" avalia tanto o equilíbrio dinâmico quanto a coordenação?</div><div class="options-container"><label id="q34_opta"><input type="radio" name="question34" value="a"> A) Permanecer em pé sem apoio.</label><label id="q34_optb"><input type="radio" name="question34" value="b"> B) Pegar um objeto do chão.</label><label id="q34_optc"><input type="radio" name="question34" value="c"> C) Girar 360 graus.</label><label id="q34_optd"><input type="radio" name="question34" value="d"> D) Permanecer em pé com os olhos fechados.</label></div></div>
+             <div class="question-block" id="q35_block"><div class="question-text">36. O resultado da "Dinamometria" deve ser interpretado considerando:</div><div class="options-container"><label id="q35_opta"><input type="radio" name="question35" value="a"> A) Apenas o valor absoluto obtido, pois ele é universal.</label><label id="q35_optb"><input type="radio" name="question35" value="b"> B) O valor em comparação com o peso corporal do indivíduo.</label><label id="q35_optc"><input type="radio" name="question35" value="c"> C) Normas de referência baseadas em sexo, idade e, por vezes, etnia.</label><label id="q35_optd"><input type="radio" name="question35" value="d"> D) A comparação com a força dos membros inferiores do mesmo indivíduo.</label></div></div>
+             <div class="question-block" id="q36_block"><div class="question-text">37. Qual teste combina uma avaliação de equilíbrio estático, mobilidade e mudança de direção em uma única tarefa?</div><div class="options-container"><label id="q36_opta"><input type="radio" name="question36" value="a"> A) Teste de Romberg.</label><label id="q36_optb"><input type="radio" name="question36" value="b"> B) TUG Test.</label><label id="q36_optc"><input type="radio" name="question36" value="c"> C) Teste Sentar e Levantar.</label><label id="q36_optd"><input type="radio" name="question36" value="d"> D) Escala de Berg.</label></div></div>
+             <div class="question-block" id="q37_block"><div class="question-text">38. Qual é o principal desafio cognitivo imposto pelo "Teste do Desenho do Relógio"?</div><div class="options-container"><label id="q37_opta"><input type="radio" name="question37" value="a"> A) A recordação de como um relógio se parece.</label><label id="q37_optb"><input type="radio" name="question37" value="b"> B) A tradução de uma representação verbal do tempo ('onze e dez') em um arranjo espacial correto dos ponteiros.</label><label id="q37_optc"><input type="radio" name="question37" value="c"> C) A habilidade motora fina para desenhar um círculo perfeito.</label><label id="q37_optd"><input type="radio" name="question37" value="d"> D) A capacidade de seguir uma instrução de dois passos.</label></div></div>
+             <div class="question-block" id="q38_block"><div class="question-text">39. O tratamento da cinesiofobia é fundamental porque ela pode levar a um ciclo vicioso de:</div><div class="options-container"><label id="q38_opta"><input type="radio" name="question38" value="a"> A) Dor, que leva a mais inflamação e rigidez.</label><label id="q38_optb"><input type="radio" name="question38" value="b"> B) Medo do movimento, que leva à inatividade, descondicionamento e mais dor.</label><label id="q38_optc"><input type="radio" name="question38" value="c"> C) Inatividade, que leva a um aumento do apetite e ganho de peso.</label><label id="q38_optd"><input type="radio" name="question38" value="d"> D) Descondicionamento, que leva a um desejo maior por atividade física.</label></div></div>
+             <div class="question-block" id="q39_block"><div class="question-text">40. A avaliação da capacidade funcional através de múltiplos testes (ex: Berg, TUG, AVDs) é importante para:</div><div class="options-container"><label id="q39_opta"><input type="radio" name="question39" value="a"> A) Obter um panorama completo da funcionalidade, já que cada teste avalia um aspecto diferente.</label><label id="q39_optb"><input type="radio" name="question39" value="b"> B) Aumentar a cobrança pelos serviços de avaliação.</label><label id="q39_optc"><input type="radio" name="question39" value="c"> C) Cumprir um protocolo burocrático, sem grande utilidade clínica.</label><label id="q39_optd"><input type="radio" name="question39" value="d"> D) Encontrar pelo menos um déficit no idoso, justificando a intervenção.</label></div></div>
+             <div class="question-block" id="q40_block"><div class="question-text">41. Uma abordagem cognitivo-comportamental para a cinesiofobia envolveria:</div><div class="options-container"><label id="q40_opta"><input type="radio" name="question40" value="a"> A) Ignorar a dor do paciente e forçá-lo a se mover.</label><label id="q40_optb"><input type="radio" name="question40" value="b"> B) Educar o paciente sobre a dor, desmistificar o medo e promover a exposição gradual ao movimento.</label><label id="q40_optc"><input type="radio" name="question40" value="c"> C) Usar apenas medicação analgésica para que o paciente não sinta dor e perca o medo.</label><label id="q40_optd"><input type="radio" name="question40" value="d"> D) Recomendar repouso absoluto até que o medo desapareça espontaneamente.</label></div></div>
+             <div class="question-block" id="q41_block"><div class="question-text">42. A incapacidade de um paciente de se levantar da cadeira no teste "Sentar e Levantar" sem usar os braços indica:</div><div class="options-container"><label id="q41_opta"><input type="radio" name="question41" value="a"> A) Um déficit significativo de força nos membros inferiores, com implicações diretas na independência.</label><label id="q41_optb"><input type="radio" name="question41" value="b"> B) Falta de motivação para realizar o teste.</label><label id="q41_optc"><input type="radio" name="question41" value="c"> C) Um problema primário de equilíbrio, não de força.</label><label id="q41_optd"><input type="radio" name="question41" value="d"> D) Que o paciente não entendeu as instruções do teste.</label></div></div>
+             <div class="question-block" id="q42_block"><div class="question-text">43. No contexto clínico, um "Teste do Desenho do Relógio" com erros pode ser um dos primeiros sinais de:</div><div class="options-container"><label id="q42_opta"><input type="radio" name="question42" value="a"> A) Uma síndrome demencial incipiente.</label><label id="q42_optb"><input type="radio" name="question42" value="b"> B) Problemas de visão que necessitam de óculos.</label><label id="q42_optc"><input type="radio" name="question42" value="c"> C) Artrite nas mãos.</label><label id="q42_optd"><input type="radio" name="question42" value="d"> D) Analfabetismo funcional.</label></div></div>
+             <div class="question-block" id="q43_block"><div class="question-text">44. No "TAF - Teste de Alcance Funcional", um alcance muito limitado sugere que o indivíduo:</div><div class="options-container"><label id="q43_opta"><input type="radio" name="question43" value="a"> A) Possui excelente controle postural.</label><label id="q43_optb"><input type="radio" name="question43" value="b"> B) Pode ter medo de cair ou possui um controle de equilíbrio deficiente.</label><label id="q43_optc"><input type="radio" name="question43" value="c"> C) Tem encurtamento dos músculos dos braços e ombros.</label><label id="q43_optd"><input type="radio" name="question43" value="d"> D) Não está se esforçando o suficiente.</label></div></div>
+             <div class="question-block" id="q44_block"><div class="question-text">45. O pilar "Participação" do "Envelhecimento Ativo" refere-se a:</div><div class="options-container"><label id="q44_opta"><input type="radio" name="question44" value="a"> A) Participar de ensaios clínicos de novos medicamentos.</label><label id="q44_optb"><input type="radio" name="question44" value="b"> B) A contínua inserção do idoso em questões sociais, econômicas, culturais e cívicas.</label><label id="q44_optc"><input type="radio" name="question44" value="c"> C) A participação obrigatória em programas de atividade física governamentais.</label><label id="q44_optd"><input type="radio" name="question44" value="d"> D) A participação financeira no custeio do seu próprio cuidado de saúde.</label></div></div>
+             <div class="question-block" id="q45_block"><div class="question-text">46. A abordagem clínica frente a um idoso com histórico de quedas deve ser:</div><div class="options-container"><label id="q45_opta"><input type="radio" name="question45" value="a"> A) Recomendar que ele permaneça o máximo de tempo possível sentado ou deitado.</label><label id="q45_optb"><input type="radio" name="question45" value="b"> B) Multifatorial, investigando e intervindo em todos os fatores de risco modificáveis.</label><label id="q45_optc"><input type="radio" name="question45" value="c"> C) Focada exclusivamente no fortalecimento muscular dos tornozelos.</label><label id="q45_optd"><input type="radio" name="question45" value="d"> D) Medicamentosa, utilizando sedativos para reduzir a mobilidade e o risco.</label></div></div>
+             <div class="question-block" id="q46_block"><div class="question-text">47. A "desprescrição", uma estratégia para gerenciar a polifarmácia, consiste em:</div><div class="options-container"><label id="q46_opta"><input type="radio" name="question46" value="a"> A) Substituir todos os medicamentos por tratamentos alternativos.</label><label id="q46_optb"><input type="radio" name="question46" value="b"> B) A retirada planejada e supervisionada de medicamentos inadequados ou desnecessários.</label><label id="q46_optc"><input type="radio" name="question46" value="c"> C) Trocar os medicamentos de marca por genéricos para reduzir custos.</label><label id="q46_optd"><input type="radio" name="question46" value="d"> D) Aumentar a dose dos medicamentos para obter um efeito mais rápido.</label></div></div>
+             <div class="question-block" id="q47_block"><div class="question-text">48. A principal complicação da polifarmácia não gerenciada é:</div><div class="options-container"><label id="q47_opta"><input type="radio" name="question47" value="a"> A) O custo financeiro elevado para o paciente e para o sistema de saúde.</label><label id="q47_optb"><input type="radio" name="question47" value="b"> B) A dificuldade de organizar os comprimidos ao longo do dia.</label><label id="q47_optc"><input type="radio" name="question47" value="c"> C) O aumento do risco de reações adversas, interações medicamentosas, quedas e hospitalizações.</label><label id="q47_optd"><input type="radio" name="question47" value="d"> D) O estigma social de ser visto como alguém que toma muitos remédios.</label></div></div>
+             <div class="question-block" id="q48_block"><div class="question-text">49. A necessidade de uma equipe multidisciplinar no cuidado ao idoso (abordagem da Gerontologia) se justifica pela:</div><div class="options-container"><label id="q48_opta"><input type="radio" name="question48" value="a"> A) Complexidade e interconexão dos fatores biológicos, psicológicos e sociais do envelhecimento.</label><label id="q48_optb"><input type="radio" name="question48" value="b"> B) Impossibilidade de um único profissional conhecer todos os testes de avaliação.</label><label id="q48_optc"><input type="radio" name="question48" value="c"> C) Exigência dos planos de saúde para autorizar tratamentos.</label><label id="q48_optd"><input type="radio" name="question48" value="d"> D) Preferência dos idosos por serem atendidos por vários profissionais diferentes.</label></div></div>
+             <div class="question-block" id="q49_block"><div class="question-text">50. O objetivo final ao se aplicar os conceitos de "Envelhecimento Ativo" e "Envelhecimento Saudável" é:</div><div class="options-container"><label id="q49_opta"><input type="radio" name="question49" value="a"> A) Aumentar a expectativa de vida, independentemente da qualidade dos anos vividos.</label><label id="q49_optb"><input type="radio" name="question49" value="b"> B) Garantir que a capacidade funcional se mantenha estável, permitindo bem-estar e independência na velhice.</label><label id="q49_optc"><input type="radio" name="question49" value="c"> C) Reverter completamente o processo de envelhecimento biológico.</label><label id="q49_optd"><input type="radio" name="question49" value="d"> D) Assegurar que os idosos continuem no mercado de trabalho pelo maior tempo possível.</label></div></div>
+        </form>
+        <button id="submitBtn" class="submit-btn">Verificar Respostas</button>
+        <div id="results"></div>
+    </div>
+
+    <script>
+        const correctAnswers = ["b", "b", "b", "a", "b", "b", "c", "b", "c", "b", "c", "d", "c", "c", "c", "b", "a", "c", "b", "b", "a", "b", "c", "c", "b", "b", "c", "b", "b", "a", "a", "b", "a", "c", "c", "c", "b", "b", "b", "a", "b", "a", "a", "b", "b", "b", "b", "c", "a", "b"];
+        
+        const quizForm = document.getElementById('quizForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultsContainer = document.getElementById('results');
+
+        submitBtn.addEventListener('click', function() {
+            let score = 0;
+            correctAnswers.forEach((correctAnswer, questionNumber) => {
+                const selector = `input[name=question${questionNumber}]:checked`;
+                const userAnswer = (quizForm.querySelector(selector) || {}).value;
+
+                if (userAnswer === correctAnswer) {
+                    score++;
+                    document.getElementById(`q${questionNumber}_opt${userAnswer}`).classList.add('correct');
+                } else {
+                    if (userAnswer) {
+                        document.getElementById(`q${questionNumber}_opt${userAnswer}`).classList.add('incorrect');
+                    }
+                    const correctLabel = document.getElementById(`q${questionNumber}_opt${correctAnswer}`);
+                    correctLabel.classList.add('correct');
+                    correctLabel.innerHTML += ` <span class="correct-answer-highlight">(Resposta Correta)</span>`;
+                }
+            });
+
+            const percentage = Math.round((score / correctAnswers.length) * 100);
+            let resultMessage = `Você acertou ${score} de ${correctAnswers.length} questões (${percentage}%).<br>`;
+
+            if (percentage >= 90) {
+                resultMessage += "Excelente! Você tem um conhecimento profundo sobre o assunto.";
+                resultsContainer.style.backgroundColor = '#4caf50';
+            } else if (percentage >= 70) {
+                resultMessage += "Muito bom! Você está bem familiarizado com os conceitos.";
+                resultsContainer.style.backgroundColor = '#ffc107';
+            } else {
+                resultMessage += "Continue estudando para aprimorar seus conhecimentos.";
+                 resultsContainer.style.backgroundColor = '#ff9800';
+            }
+            
+            resultsContainer.innerHTML = resultMessage;
+            resultsContainer.style.color = '#fff';
+
+            // Desabilita o botão e rola para o resultado
+            submitBtn.disabled = true;
+            submitBtn.style.backgroundColor = '#9e9e9e';
+            submitBtn.style.cursor = 'default';
+            resultsContainer.scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+
+</body>
+</html>
